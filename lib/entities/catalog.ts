@@ -24,7 +24,7 @@ const PLAYERS_RAW: Omit<CatalogPlayer, "slug">[] = [
   { name: "Lionel Messi", team: "Inter Miami", role: "Forward" },
   { name: "Robert Lewandowski", team: "Barcelona", role: "Forward" },
   { name: "Pedri", team: "Barcelona", role: "Midfielder" },
-  { name: "Florian Wirtz", team: "Bayer Leverkusen", role: "Midfielder" },
+  { name: "Florian Wirtz", team: "Liverpool", role: "Midfielder" },
   { name: "Lautaro Martínez", team: "Inter Milan", role: "Forward" },
   { name: "Cole Palmer", team: "Chelsea", role: "Attacking mid" },
   { name: "Phil Foden", team: "Manchester City", role: "Midfielder" },

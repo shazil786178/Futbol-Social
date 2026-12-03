@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --import ./scripts/register-arena-tests.mjs --test lib/arena/*.test.ts",
     "sync": "node scripts/sync-local.mjs"
   },
   "dependencies": {

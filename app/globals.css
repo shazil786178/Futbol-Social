@@ -484,6 +484,10 @@ pre {
 }
 
 /* Ads */
+html[data-pro="1"] .fs-ad {
+  display: none !important;
+}
+
 .fs-ad {
   margin: 1.25rem 0;
   border: 1px solid var(--line);
@@ -1822,6 +1826,109 @@ pre {
   box-shadow: inset 0 0 0 1px var(--sky);
 }
 
+/* Dead Ball Arena — top-down corner */
+.fs-arena {
+  border: 1px solid var(--line-strong);
+  background: var(--ink-raised);
+  padding: 1rem 1rem 1.15rem;
+}
+
+.fs-arena__clock {
+  font-variant-numeric: tabular-nums;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--sky);
+}
+
+.fs-arena-pitch {
+  position: relative;
+  width: min(100%, 32rem);
+  aspect-ratio: 120 / 78;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(120, 168, 96, 0.16), rgba(120, 168, 96, 0.05)),
+    var(--ink);
+  border: 1px solid var(--line);
+}
+
+.fs-arena-pitch[data-corner="left"] {
+  transform: scaleX(-1);
+}
+
+.fs-arena-pitch svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fs-arena-ball,
+.fs-arena-keeper-dot {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 99px;
+}
+
+.fs-arena-ball {
+  left: 90%;
+  top: 13%;
+  background: var(--beige);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.fs-arena-keeper-dot {
+  left: 83%;
+  top: 50%;
+  background: var(--gold);
+}
+
+.fs-arena-pitch[data-play="1"][data-result="goal"] .fs-arena-ball {
+  animation: fs-arena-goal 2.6s ease-in forwards;
+}
+
+.fs-arena-pitch[data-play="1"][data-result="saved"] .fs-arena-ball {
+  animation: fs-arena-saved 2.6s ease-in forwards;
+}
+
+.fs-arena-pitch[data-play="1"][data-result="saved"] .fs-arena-keeper-dot {
+  animation: fs-arena-keeper 2.6s ease-out forwards;
+}
+
+.fs-arena-pitch[data-play="1"][data-result="cleared"] .fs-arena-ball {
+  animation: fs-arena-cleared 2.6s ease-in forwards;
+}
+
+.fs-arena-pitch[data-play="1"][data-result="wide"] .fs-arena-ball {
+  animation: fs-arena-wide 2.6s ease-in forwards;
+}
+
+@keyframes fs-arena-goal {
+  0% { left: 90%; top: 13%; }
+  50% { left: 62%; top: 38%; }
+  100% { left: 86%; top: 82%; }
+}
+
+@keyframes fs-arena-saved {
+  0% { left: 90%; top: 13%; }
+  100% { left: 78%; top: 46%; }
+}
+
+@keyframes fs-arena-cleared {
+  0% { left: 90%; top: 13%; }
+  45% { left: 64%; top: 36%; }
+  100% { left: 38%; top: 22%; }
+}
+
+@keyframes fs-arena-wide {
+  0% { left: 90%; top: 13%; }
+  100% { left: 96%; top: 58%; }
+}
+
+@keyframes fs-arena-keeper {
+  to { left: 80%; top: 40%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fs-fade-up,
   .fs-fade-up-delay,
@@ -1834,7 +1941,29 @@ pre {
   .fs-play-burst,
   .fs-call-kicker,
   .fs-call-bar,
-  .fs-page-in {
+  .fs-page-in,
+  .fs-arena-ball,
+  .fs-arena-keeper-dot {
     animation: none !important;
+  }
+
+  .fs-arena-pitch[data-play="1"][data-result="goal"] .fs-arena-ball {
+    left: 86%;
+    top: 82%;
+  }
+
+  .fs-arena-pitch[data-play="1"][data-result="saved"] .fs-arena-ball {
+    left: 78%;
+    top: 46%;
+  }
+
+  .fs-arena-pitch[data-play="1"][data-result="cleared"] .fs-arena-ball {
+    left: 38%;
+    top: 22%;
+  }
+
+  .fs-arena-pitch[data-play="1"][data-result="wide"] .fs-arena-ball {
+    left: 96%;
+    top: 58%;
   }
 }

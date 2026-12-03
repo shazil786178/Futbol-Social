@@ -12,6 +12,8 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { StayLoopHost } from "@/components/layout/stay-loop-host";
 import { BRAND } from "@/lib/brand";
+import { getIsPro } from "@/lib/pro/plan";
+import { createClient } from "@/lib/supabase/server";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
@@ -43,14 +45,26 @@ export const viewport: Viewport = {
   themeColor: "#0a0f1a",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  let pro: "1" | undefined;
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    pro = (await getIsPro(supabase, user?.id ?? null)) ? "1" : undefined;
+  } catch {
+    pro = undefined;
+  }
+
   return (
     <html
       lang="en"
+      data-pro={pro}
       data-scroll-behavior="smooth"
       className={`${display.variable} ${body.variable} ${score.variable} h-full antialiased`}
     >

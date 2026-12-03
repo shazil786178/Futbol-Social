@@ -361,6 +361,22 @@ async function fetchEspnDetail(
   };
 }
 
+/** ESPN summary commentary, including corner-awarded plays. */
+export async function fetchEspnCommentary(
+  competitionId: CompetitionId,
+  espnEventId: string,
+): Promise<unknown[]> {
+  const slug = ESPN_SLUG[competitionId] ?? "usa.1";
+  const url = `${ESPN_BASE}/${slug}/summary?event=${espnEventId}`;
+  const res = await fetch(url, {
+    headers: { Accept: "application/json" },
+    next: { revalidate: 0 },
+  });
+  if (!res.ok) return [];
+  const json = (await res.json()) as { commentary?: unknown[] };
+  return Array.isArray(json.commentary) ? json.commentary : [];
+}
+
 /** Live game sheet: goals, cards, lineups (best-effort by provider). */
 export async function fetchMatchGameData(input: {
   externalId: string | null;
