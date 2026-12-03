@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { PageShell } from "@/components/layout/page-shell";
 import { BRAND } from "@/lib/brand";
+import { pageMeta } from "@/lib/seo/site";
 import { listNewsArticles } from "@/lib/features/news";
 
-export const metadata = {
-  title: `News — ${BRAND.name}`,
-  description: "Football news with fan discussion threads.",
-};
+export const metadata = pageMeta({
+  title: `Football news — ${BRAND.name}`,
+  description: "Football headlines with a short teaser and a fan thread. We link out instead of republishing articles.",
+  path: "/news",
+});
 
 export default async function NewsPage() {
   const articles = await listNewsArticles();

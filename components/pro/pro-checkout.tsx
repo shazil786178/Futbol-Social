@@ -10,14 +10,29 @@ export function ProCheckoutButton({
   configured,
   priceLabel,
   signedIn,
+  nativeShell = false,
 }: {
   isPro: boolean;
   configured: boolean;
   priceLabel: string;
   signedIn: boolean;
+  nativeShell?: boolean;
 }) {
   const [state, action, pending] = useActionState(startProCheckout, initial);
   const [portalState, portalAction, portalPending] = useActionState(openBillingPortal, initial);
+
+  if (nativeShell && !isPro) {
+    return (
+      <div className="max-w-md space-y-2">
+        <p className="text-sm text-[var(--beige)]">Pro stays on the website.</p>
+        <p className="text-sm text-[var(--beige-muted)]">
+          Apple and Google require their own billing for digital subscriptions sold
+          inside an app. This build does not sell Pro here. Subscribe in a browser
+          at futbol-social.vercel.app/pro, then sign in with the same account.
+        </p>
+      </div>
+    );
+  }
 
   if (isPro) {
     return (

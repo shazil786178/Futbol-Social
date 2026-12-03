@@ -65,7 +65,7 @@ export function HeroClip({ clip }: { clip: ClipReelItem | null }) {
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={poster}
-          alt=""
+          alt={clip.title}
           className="absolute inset-0 h-full w-full object-cover transition duration-[1.1s] ease-out group-hover:scale-[1.04]"
         />
       ) : (

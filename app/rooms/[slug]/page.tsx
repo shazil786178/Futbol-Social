@@ -5,6 +5,7 @@ import { RoomPostForm } from "@/components/rooms/room-post-form";
 import { getClubRoom, leagueBadgeClass, leagueShort } from "@/lib/club-rooms";
 import { getRoomPosts } from "@/lib/features/data";
 import { BRAND } from "@/lib/brand";
+import { pageMeta } from "@/lib/seo/site";
 
 export async function generateMetadata({
   params,
@@ -13,7 +14,12 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const room = getClubRoom(slug);
-  return { title: room ? `${room.name} — ${BRAND.name}` : BRAND.name };
+  if (!room) return { title: BRAND.name, robots: { index: false, follow: false } };
+  return pageMeta({
+    title: `${room.name} fan room — ${BRAND.name}`,
+    description: `Unofficial ${room.name} fan room. Not affiliated with the club or ${room.leagueLabel}.`,
+    path: `/rooms/${room.slug}`,
+  });
 }
 
 export default async function RoomDetailPage({

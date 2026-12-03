@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FollowUserButton } from "@/components/clips/follow-user-button";
+import { BlockAndReport } from "@/components/safety/block-button";
 import { PageShell } from "@/components/layout/page-shell";
 import { BRAND } from "@/lib/brand";
+import { privateMeta } from "@/lib/seo/site";
 import { getProfileByUsername, listHighlights } from "@/lib/matches/data";
 import { createClient } from "@/lib/supabase/server";
 
@@ -12,7 +14,7 @@ export async function generateMetadata({
   params: Promise<{ username: string }>;
 }) {
   const { username } = await params;
-  return { title: `@${username} — ${BRAND.name}` };
+  return privateMeta(`@${username} — ${BRAND.name}`, `/u/${username}`);
 }
 
 export default async function PublicProfilePage({
@@ -86,6 +88,13 @@ export default async function PublicProfilePage({
             Oracle Badge
           </p>
         ) : null}
+        {!isMe ? (
+          <BlockAndReport
+            userId={profile.id}
+            username={profile.username}
+            signedIn={Boolean(user)}
+          />
+        ) : null}
       </header>
 
       <section className="mt-8">
@@ -102,9 +111,9 @@ export default async function PublicProfilePage({
               >
                 {c.thumbnailUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={c.thumbnailUrl} alt="" className="h-full w-full object-cover" />
+                  <img src={c.thumbnailUrl} alt={c.title} className="h-full w-full object-cover" />
                 ) : c.videoUrl ? (
-                  <video src={c.videoUrl} muted playsInline preload="metadata" className="h-full w-full object-cover" />
+                  <video src={c.videoUrl} muted playsInline preload="metadata" aria-label={c.title} className="h-full w-full object-cover" />
                 ) : null}
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-2 text-[11px] font-medium text-white">
                   {c.title}

@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { PageShell } from "@/components/layout/page-shell";
+import { DeleteAccountForm } from "@/components/profile/delete-account-form";
 import { SupportedTeamForm } from "@/components/profile/supported-team-form";
 import { BRAND, IQ_RULES } from "@/lib/brand";
+import { privateMeta } from "@/lib/seo/site";
 import { listIqEvents, listUniqueTeams } from "@/lib/matches/data";
 import { getDailyState } from "@/lib/streaks/daily";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata = { title: `Profile — ${BRAND.name}` };
+export const metadata = privateMeta(`Profile — ${BRAND.name}`, "/profile");
 
 export default async function ProfilePage() {
   const supabase = await createClient();
@@ -136,6 +138,8 @@ export default async function ProfilePage() {
           ))}
         </ul>
       </section>
+
+      <DeleteAccountForm username={profile?.username ?? "fan"} />
     </PageShell>
   );
 }

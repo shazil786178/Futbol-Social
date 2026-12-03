@@ -1,13 +1,15 @@
 import { ClipsReelWithStreak } from "@/components/clips/clips-reel-with-streak";
 import { BRAND } from "@/lib/brand";
+import { pageMeta } from "@/lib/seo/site";
 import type { ReelTab } from "@/lib/clips/build-reel";
 import { loadClipReelFor } from "@/lib/clips/load-reel";
 
-export const metadata = {
-  title: `Clips — ${BRAND.name}`,
+export const metadata = pageMeta({
+  title: `Football clips — ${BRAND.name}`,
   description:
-    "For You, Following and Friends — official highlights and fan clips, ranked for you.",
-};
+    "Football highlight clips and fan videos, ranked for you. Watch while the match is on.",
+  path: "/clips",
+});
 
 export const dynamic = "force-dynamic";
 

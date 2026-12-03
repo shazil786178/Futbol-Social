@@ -39,3 +39,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# native build output (keep the Xcode and Gradle projects)
+android/.gradle
+android/build
+android/app/build
+android/.idea
+android/local.properties
+android/keystore.properties
+*.jks
+ios/App/Pods
+ios/DerivedData
+ios/App/build

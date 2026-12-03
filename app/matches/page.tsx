@@ -3,12 +3,16 @@ import { AdSlot } from "@/components/ads/ad-slot";
 import { PageShell } from "@/components/layout/page-shell";
 import { LiveMatchesGrid } from "@/components/match/live-matches-grid";
 import { BRAND, COMPETITIONS } from "@/lib/brand";
+import { pageMeta } from "@/lib/seo/site";
 import { listMatches } from "@/lib/matches/data";
 import type { Match, MatchStatus } from "@/lib/matches/types";
 
-export const metadata = {
-  title: `Matches — ${BRAND.name}`,
-};
+export const metadata = pageMeta({
+  title: `Live football scores and match chat — ${BRAND.name}`,
+  description:
+    "Live scores, kickoff times, and a chat room for every fixture. Premier League, La Liga, Bundesliga, Champions League, MLS, and friendlies.",
+  path: "/matches",
+});
 
 /** Hide finished games older than this many days (default view). */
 const RECENT_DAYS = 3;

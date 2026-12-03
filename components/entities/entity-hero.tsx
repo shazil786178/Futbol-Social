@@ -31,7 +31,7 @@ export function EntityHero({
       <div className="relative flex flex-col gap-5 p-5 sm:flex-row sm:items-end sm:p-7">
         <div className="relative mx-auto h-40 w-40 shrink-0 overflow-hidden border border-[var(--line-strong)] shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:mx-0 sm:h-48 sm:w-48">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={portrait} alt="" className="h-full w-full object-cover" />
+          <img src={portrait} alt={name} className="h-full w-full object-cover" />
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0"

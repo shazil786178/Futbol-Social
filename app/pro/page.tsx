@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { headers } from "next/headers";
 import { PageShell } from "@/components/layout/page-shell";
 import { ProCheckoutButton } from "@/components/pro/pro-checkout";
 import { BRAND } from "@/lib/brand";
+import { isNativeShell } from "@/lib/native/shell";
 import { getIsPro, PRO_PERKS, PRO_PRICE_LABEL, stripeConfigured } from "@/lib/pro/plan";
 import { createClient } from "@/lib/supabase/server";
 
@@ -18,6 +20,11 @@ export default async function ProPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
+  const headerList = await headers();
+  const nativeShell = isNativeShell(
+    headerList.get("user-agent"),
+    typeof params.shell === "string" ? params.shell : null,
+  );
   const supabase = await createClient();
   const {
     data: { user },
@@ -54,6 +61,7 @@ export default async function ProPage({
             configured={stripeConfigured()}
             priceLabel={PRO_PRICE_LABEL}
             signedIn={Boolean(user)}
+            nativeShell={nativeShell}
           />
         </div>
       </header>
