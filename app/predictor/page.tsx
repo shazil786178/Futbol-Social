@@ -2,9 +2,14 @@ import Link from "next/link";
 import { PageShell } from "@/components/layout/page-shell";
 import { MatchCard } from "@/components/match/match-card";
 import { BRAND } from "@/lib/brand";
+import { pageMeta } from "@/lib/seo/site";
 import { listMatches } from "@/lib/matches/data";
 
-export const metadata = { title: `Predictor — ${BRAND.name}` };
+export const metadata = pageMeta({
+  title: `Football score predictions — ${BRAND.name}`,
+  description: "Lock an exact score before kickoff. Exact scores raise Futbol IQ. Wrong results cost points.",
+  path: "/predictor",
+});
 
 export default async function PredictorPage() {
   const matches = await listMatches();

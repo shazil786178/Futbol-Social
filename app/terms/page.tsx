@@ -1,9 +1,12 @@
 import { PageShell } from "@/components/layout/page-shell";
 import { BRAND } from "@/lib/brand";
+import { pageMeta } from "@/lib/seo/site";
 
-export const metadata = {
-  title: `Terms — ${BRAND.name}`,
-};
+export const metadata = pageMeta({
+  title: `Terms of use — ${BRAND.name}`,
+  description: "Rules for using Futbol Social, including uploads, news links, and advertising.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

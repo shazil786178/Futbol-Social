@@ -23,6 +23,9 @@ export function SiteFooter() {
           <Link href="/privacy" className="hover:text-[var(--sky)]">
             Privacy
           </Link>
+          <Link href="/report" className="hover:text-[var(--sky)]">
+            Report
+          </Link>
           <Link href="/matches" className="hover:text-[var(--sky)]">
             Matches
           </Link>

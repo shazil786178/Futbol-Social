@@ -21,7 +21,11 @@ export function ShotCard({ shot }: { shot: PhotoPost }) {
 
       <div className="fs-shot__frame">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={shot.imageUrl} alt="" className="fs-shot__img" />
+        <img
+          src={shot.imageUrl}
+          alt={shot.caption || `Match photo by @${shot.username}`}
+          className="fs-shot__img"
+        />
       </div>
 
       <div className="space-y-2 px-3 py-3">

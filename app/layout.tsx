@@ -11,7 +11,14 @@ import { ProFlag } from "@/components/pro/pro-flag";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { StayLoopHost } from "@/components/layout/stay-loop-host";
-import { BRAND } from "@/lib/brand";
+import { PwaRegister } from "@/components/pwa/register-sw";
+import { NativeBridge } from "@/components/native/native-bridge";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo/site";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
@@ -32,8 +39,56 @@ const score = Big_Shoulders({
 });
 
 export const metadata: Metadata = {
-  title: BRAND.name,
-  description: `${BRAND.description} ${BRAND.launchFocus}`,
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: DEFAULT_TITLE,
+    template: "%s",
+  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  category: "sports",
+  keywords: [
+    "live football chat",
+    "football fan app",
+    "match predictions",
+    "live scores",
+    "Premier League chat",
+    "Champions League",
+    "football clips",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  appleWebApp: {
+    capable: true,
+    title: SITE_NAME,
+    statusBarStyle: "black-translucent",
+  },
+  icons: {
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
+  manifest: "/manifest.webmanifest",
 };
 
 export const viewport: Viewport = {
@@ -57,6 +112,8 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col font-sans pb-[calc(3.75rem+env(safe-area-inset-bottom))] lg:pb-0">
         <LivingBackdrop />
         <div className="relative z-10 flex min-h-full flex-1 flex-col">
+          <PwaRegister />
+          <NativeBridge />
           <AdsenseLoader />
           <Suspense fallback={null}>
             <ProFlag />

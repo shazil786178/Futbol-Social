@@ -3,10 +3,15 @@ import { AdSlot } from "@/components/ads/ad-slot";
 import { PageShell } from "@/components/layout/page-shell";
 import { MatchCard } from "@/components/match/match-card";
 import { BRAND } from "@/lib/brand";
+import { pageMeta } from "@/lib/seo/site";
 import { listMatches } from "@/lib/matches/data";
 import { formatScore, statusClockLabel } from "@/lib/matches/format";
 
-export const metadata = { title: `Chat — ${BRAND.name}` };
+export const metadata = pageMeta({
+  title: `Live football chat — ${BRAND.name}`,
+  description: "Join the chat room for a live match. Takes only make sense with the score next to them.",
+  path: "/chat",
+});
 
 export default async function ChatHubPage() {
   const matches = await listMatches();

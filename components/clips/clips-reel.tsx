@@ -211,7 +211,7 @@ function ClipSlide({
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={clip.thumbnailUrl}
-            alt=""
+            alt={clip.title}
             className={`absolute inset-0 h-full w-full object-cover transition-opacity ${
               active && embedReady ? "opacity-0" : "opacity-100"
             }`}
@@ -222,7 +222,7 @@ function ClipSlide({
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={clip.thumbnailUrl}
-            alt=""
+            alt={clip.title}
             className="absolute inset-0 h-full w-full object-cover opacity-40"
           />
         ) : null}

@@ -1,7 +1,9 @@
 "use server";
 
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getSiteUrl } from "@/lib/auth/site-url";
+import { isNativeShell } from "@/lib/native/shell";
 import { stripeConfigured } from "@/lib/pro/plan";
 import { createClient } from "@/lib/supabase/server";
 
@@ -14,6 +16,11 @@ export async function startProCheckout(_prev: ProState): Promise<ProState> {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) redirect("/login?next=/pro");
+
+  const headerList = await headers();
+  if (isNativeShell(headerList.get("user-agent"))) {
+    return { error: "Pro is purchased on the website, not inside the iOS or Android app." };
+  }
 
   if (!stripeConfigured()) {
     return { error: "Pro isn't switched on yet — add STRIPE_SECRET_KEY and STRIPE_PRICE_ID in Vercel." };

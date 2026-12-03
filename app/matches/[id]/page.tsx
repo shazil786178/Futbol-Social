@@ -11,7 +11,11 @@ import { AiPredictor } from "@/components/match/ai-predictor";
 import { PredictorForm } from "@/components/match/predictor-form";
 import { TribunalPanel } from "@/components/tribunal/tribunal-panel";
 import { StructuredVerdictForm } from "@/components/verdict/structured-verdict-form";
+import { JsonLd } from "@/components/seo/json-ld";
+import { ShareMatch } from "@/components/native/share-match";
 import { BRAND } from "@/lib/brand";
+import { sportsEventSchema } from "@/lib/seo/schema";
+import { pageMeta } from "@/lib/seo/site";
 import { fetchMatchGameData } from "@/lib/football-api/match-detail";
 import { getOpenTribunal } from "@/lib/features/data";
 import {
@@ -27,6 +31,7 @@ import {
   statusClockLabel,
   statusTone,
 } from "@/lib/matches/format";
+import { listBlockedIds } from "@/lib/safety/blocks";
 import { createClient } from "@/lib/supabase/server";
 
 export async function generateMetadata({
@@ -36,10 +41,16 @@ export async function generateMetadata({
 }) {
   const { id } = await params;
   const match = await getMatch(id);
-  if (!match) return { title: BRAND.name };
-  return {
-    title: `${match.homeTeam} vs ${match.awayTeam} — ${BRAND.name}`,
-  };
+  if (!match) return { title: BRAND.name, robots: { index: false, follow: false } };
+  const score =
+    match.homeScore != null && match.awayScore != null
+      ? ` ${match.homeScore}–${match.awayScore}`
+      : "";
+  return pageMeta({
+    title: `${match.homeTeam} vs ${match.awayTeam}${score} — live chat`,
+    description: `Live football chat, predictions, and clips for ${match.homeTeam} vs ${match.awayTeam} in the ${match.competitionName}.`,
+    path: `/matches/${match.id}`,
+  });
 }
 
 export default async function MatchDetailPage({
@@ -72,6 +83,8 @@ export default async function MatchDetailPage({
       }),
     ]);
   const user = auth.data.user;
+  const blocked = user ? await listBlockedIds(user.id) : new Set<string>();
+  const visibleMessages = messages.filter((message) => !blocked.has(message.userId));
 
   // Prefer live API clock when card minute is missing
   const matchWithClock =
@@ -91,6 +104,7 @@ export default async function MatchDetailPage({
 
   return (
     <PageShell wide>
+      <JsonLd data={sportsEventSchema(match)} />
       <div className="fs-hero-score overflow-hidden">
         <div className="flex items-center justify-between gap-3 px-4 pt-4 sm:px-6">
           <p className="text-xs font-medium text-[var(--beige-dim)]">
@@ -129,6 +143,10 @@ export default async function MatchDetailPage({
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-sm text-[var(--beige-dim)]">
             <span>{formatKickoff(match.kickoffAt)}</span>
             {match.venue ? <span>· {match.venue}</span> : null}
+            <ShareMatch
+              title={`${match.homeTeam} vs ${match.awayTeam}`}
+              path={`/matches/${match.id}`}
+            />
           </div>
         </div>
       </div>
@@ -159,7 +177,7 @@ export default async function MatchDetailPage({
           <MatchFeed matchId={id} posts={posts} matchStatus={match.status} />
         ) : null}
         {tab === "chat" ? (
-          <MatchChatRoom match={matchWithClock} messages={messages} />
+          <MatchChatRoom match={matchWithClock} messages={visibleMessages} />
         ) : null}
         {tab === "predictor" ? (
           <div className="grid gap-6 lg:grid-cols-2">

@@ -1,9 +1,12 @@
 import { PageShell } from "@/components/layout/page-shell";
 import { BRAND } from "@/lib/brand";
+import { pageMeta } from "@/lib/seo/site";
 
-export const metadata = {
-  title: `Privacy — ${BRAND.name}`,
-};
+export const metadata = pageMeta({
+  title: `Privacy policy — ${BRAND.name}`,
+  description: "What Futbol Social collects, how ads and payments work, and how to delete your account.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
@@ -56,8 +59,10 @@ export default function PrivacyPage() {
             Your choices
           </h2>
           <p className="mt-2">
-            You can update profile settings while signed in. To request account
-            deletion or data removal, contact us from the email on your account.
+            You can update profile settings while signed in. To delete your
+            account, open Profile and choose Delete account. That removes the
+            login and the posts, chat, and predictions tied to it. You can also
+            email us from the address on the account if deletion fails.
           </p>
         </section>
       </div>

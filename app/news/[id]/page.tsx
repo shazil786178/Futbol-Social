@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PageShell } from "@/components/layout/page-shell";
 import { NewsThread } from "@/components/news/news-thread";
 import { BRAND } from "@/lib/brand";
+import { pageMeta } from "@/lib/seo/site";
 import { getNewsArticle, listNewsComments } from "@/lib/features/news";
 import { createClient } from "@/lib/supabase/server";
 
@@ -13,7 +14,12 @@ export async function generateMetadata({
 }) {
   const { id } = await params;
   const article = await getNewsArticle(id);
-  return { title: article ? `${article.title} — ${BRAND.name}` : BRAND.name };
+  if (!article) return { title: BRAND.name, robots: { index: false, follow: false } };
+  return pageMeta({
+    title: `${article.title} — ${BRAND.name}`,
+    description: article.summary || `Football headline from ${article.sourceName}, with a fan discussion.`,
+    path: `/news/${article.id}`,
+  });
 }
 
 export default async function NewsArticlePage({

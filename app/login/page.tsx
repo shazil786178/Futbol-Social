@@ -2,11 +2,9 @@ import Link from "next/link";
 import { LoginAuthNotice } from "@/components/auth/login-auth-notice";
 import { LoginForm } from "@/components/auth/login-form";
 import { BRAND } from "@/lib/brand";
+import { privateMeta } from "@/lib/seo/site";
 
-export const metadata = {
-  title: `Sign in — ${BRAND.name}`,
-  description: `Sign in to ${BRAND.name} — predict, react, and earn ${BRAND.iqLabel}.`,
-};
+export const metadata = privateMeta(`Sign in — ${BRAND.name}`, "/login");
 
 export default async function LoginPage({
   searchParams,

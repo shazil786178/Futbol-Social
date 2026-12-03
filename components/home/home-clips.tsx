@@ -111,7 +111,7 @@ export function HomeClips({
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={c.thumbnailUrl}
-                  alt=""
+                  alt={c.title}
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
               ) : c.videoUrl ? (

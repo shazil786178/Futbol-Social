@@ -39,7 +39,7 @@ export function TrainVideoCard({
           >
             {thumbnailUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={thumbnailUrl} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <img src={thumbnailUrl} alt={title} className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
             ) : null}
             <span className="relative grid h-14 w-14 place-items-center rounded-full bg-[var(--sky)] text-[var(--ink)] shadow-[0_10px_30px_rgba(60,227,154,0.4)] transition group-hover:scale-110">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden>

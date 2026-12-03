@@ -5,12 +5,22 @@ import { StartScreen, type StartProfile } from "@/components/home/start-screen";
 import { MatchCard } from "@/components/match/match-card";
 import { createClient } from "@/lib/supabase/server";
 import { AdSlot } from "@/components/ads/ad-slot";
+import { JsonLd } from "@/components/seo/json-ld";
 import { BRAND } from "@/lib/brand";
+import { pageMeta } from "@/lib/seo/site";
+import { websiteSchema } from "@/lib/seo/schema";
 import { loadClipReel } from "@/lib/clips/load-reel";
 import { listMatches } from "@/lib/matches/data";
 import { formatScore, statusClockLabel } from "@/lib/matches/format";
 
 export const dynamic = "force-dynamic";
+
+export const metadata = pageMeta({
+  title: "Futbol Social — live football chat and predictions",
+  description:
+    "Live football chat, score predictions, and fan clips while the match is on. A fan app for the Premier League, La Liga, Bundesliga, Champions League, and MLS.",
+  path: "/",
+});
 
 async function loadStartProfile(
   supabase: Awaited<ReturnType<typeof createClient>>,
@@ -46,7 +56,12 @@ export default async function Home() {
     const profile = await loadStartProfile(supabase, user.id);
     if (profile && !profile.onboarded) redirect("/welcome");
     if (profile) {
-      return <StartScreen supabase={supabase} userId={user.id} profile={profile} />;
+      return (
+        <>
+          <JsonLd data={websiteSchema()} />
+          <StartScreen supabase={supabase} userId={user.id} profile={profile} />
+        </>
+      );
     }
   }
 
@@ -63,6 +78,7 @@ export default async function Home() {
 
   return (
     <div className="flex min-h-full flex-1 flex-col">
+      <JsonLd data={websiteSchema()} />
       <section className="relative flex min-h-[92vh] flex-col justify-end overflow-hidden px-4 pb-16 pt-24 sm:min-h-[88vh] sm:justify-center sm:pb-20">
         <HeroClip clip={featured} />
 

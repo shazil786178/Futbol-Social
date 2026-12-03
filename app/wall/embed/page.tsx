@@ -1,11 +1,9 @@
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
+import { privateMeta } from "@/lib/seo/site";
 import { listMatches, listWallPredictions } from "@/lib/matches/data";
 
-export const metadata = {
-  title: `Prediction Wall (embed) — ${BRAND.name}`,
-  description: "Embeddable live fan predictions.",
-};
+export const metadata = privateMeta(`Prediction Wall embed — ${BRAND.name}`, "/wall/embed");
 
 export default async function WallEmbedPage() {
   const [predictions, matches] = await Promise.all([

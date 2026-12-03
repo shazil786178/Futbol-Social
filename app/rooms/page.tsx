@@ -1,13 +1,18 @@
 import Link from "next/link";
 import { PageShell } from "@/components/layout/page-shell";
 import { BRAND } from "@/lib/brand";
+import { pageMeta } from "@/lib/seo/site";
 import {
   CLUB_ROOM_SECTIONS,
   leagueBadgeClass,
   leagueShort,
 } from "@/lib/club-rooms";
 
-export const metadata = { title: `Club rooms — ${BRAND.name}` };
+export const metadata = pageMeta({
+  title: `Football club fan rooms — ${BRAND.name}`,
+  description: "Unofficial fan rooms for clubs in La Liga, the Bundesliga, and the Champions League.",
+  path: "/rooms",
+});
 
 export default function RoomsPage() {
   return (
