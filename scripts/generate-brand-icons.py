@@ -63,6 +63,14 @@ def main() -> None:
     store = root / "docs" / "store" / "assets"
     public.mkdir(parents=True, exist_ok=True)
     store.mkdir(parents=True, exist_ok=True)
+    android_res = root / "android" / "app" / "src" / "main" / "res"
+    densities = {
+        "mipmap-mdpi": 48,
+        "mipmap-hdpi": 72,
+        "mipmap-xhdpi": 96,
+        "mipmap-xxhdpi": 144,
+        "mipmap-xxxhdpi": 192,
+    }
     outputs = {
         public / "icon-192.png": draw(192, False),
         public / "icon-512.png": draw(512, False),
@@ -70,7 +78,13 @@ def main() -> None:
         public / "apple-touch-icon.png": draw(180, False),
         root / "public" / "apple-touch-icon.png": draw(180, False),
         store / "icon-1024.png": draw(1024, False),
+        root / "ios" / "App" / "App" / "Assets.xcassets" / "AppIcon.appiconset" / "AppIcon-512@2x.png": draw(1024, False),
     }
+    for folder, size in densities.items():
+        icon = draw(size, False)
+        outputs[android_res / folder / "ic_launcher.png"] = icon
+        outputs[android_res / folder / "ic_launcher_round.png"] = icon
+        outputs[android_res / folder / "ic_launcher_foreground.png"] = draw(size, True)
     for path, data in outputs.items():
         path.write_bytes(data)
         print(path, len(data))
