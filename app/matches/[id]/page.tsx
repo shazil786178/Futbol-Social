@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DeadBallArena } from "@/components/match/dead-ball-arena";
 import { HighlightUploadForm } from "@/components/highlights/highlight-upload-form";
 import { PageShell } from "@/components/layout/page-shell";
 import { HighlightsGrid } from "@/components/match/highlights-grid";
@@ -11,6 +12,8 @@ import { AiPredictor } from "@/components/match/ai-predictor";
 import { PredictorForm } from "@/components/match/predictor-form";
 import { TribunalPanel } from "@/components/tribunal/tribunal-panel";
 import { StructuredVerdictForm } from "@/components/verdict/structured-verdict-form";
+import { prepareArenaBoard } from "@/lib/arena/load";
+import { arenaDemoEnabled } from "@/lib/arena/demo";
 import { BRAND } from "@/lib/brand";
 import { fetchMatchGameData } from "@/lib/football-api/match-detail";
 import { getOpenTribunal } from "@/lib/features/data";
@@ -72,6 +75,18 @@ export default async function MatchDetailPage({
       }),
     ]);
   const user = auth.data.user;
+  const arena = await prepareArenaBoard(
+    {
+      id: match.id,
+      competitionId: match.competitionId,
+      externalId: match.externalId,
+      homeTeam: match.homeTeam,
+      awayTeam: match.awayTeam,
+      kickoffAt: match.kickoffAt,
+      status: match.status,
+    },
+    user?.id ?? null,
+  );
 
   // Prefer live API clock when card minute is missing
   const matchWithClock =
@@ -132,6 +147,16 @@ export default async function MatchDetailPage({
           </div>
         </div>
       </div>
+
+      <DeadBallArena
+        key={`${arena.openRound?.id ?? arena.latestRound?.id ?? "quiet"}-${arena.latestRound?.status ?? "none"}-${arena.fanScore.home}-${arena.fanScore.away}-${arena.myPick?.role ?? "open"}`}
+        matchId={match.id}
+        homeTeam={match.homeTeam}
+        awayTeam={match.awayTeam}
+        initial={arena}
+        signedIn={Boolean(user)}
+        demoEnabled={arenaDemoEnabled()}
+      />
 
       <nav className="mt-5 flex gap-1 overflow-x-auto pb-1">
         {tabs.map((t) => (

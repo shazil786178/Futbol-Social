@@ -17,6 +17,7 @@ import { notifyFollowersOfMatchUpdates } from "@/lib/features/follows";
 import { closeOpenTribunalsForMatch } from "@/lib/features/tribunals";
 import { processOracleSeason } from "@/lib/iq/oracle-score";
 import { processFinishedMatches } from "@/lib/iq/process-match";
+import { ingestLiveCorners, resolveDueArenas } from "@/lib/arena/engine";
 import { ensureTodayCall } from "@/lib/call/today";
 import { syncUclGoalEvents } from "@/lib/fantasy/sync-goals";
 
@@ -287,6 +288,13 @@ export async function runSyncJob(
     await ensureTodayCall(supabase);
   } catch (err) {
     console.error("Daily Call skipped:", err);
+  }
+
+  try {
+    await resolveDueArenas(supabase);
+    await ingestLiveCorners(supabase);
+  } catch (err) {
+    console.error("Dead Ball Arena sync skipped:", err);
   }
 
   const iqProcessed = await processFinishedMatches(supabase);

@@ -75,7 +75,7 @@ const POPULAR_PLAYERS = [
   { name: "Lionel Messi", team: "Inter Miami" },
   { name: "Robert Lewandowski", team: "Barcelona" },
   { name: "Pedri", team: "Barcelona" },
-  { name: "Florian Wirtz", team: "Bayer Leverkusen" },
+  { name: "Florian Wirtz", team: "Liverpool" },
   { name: "Lautaro Martínez", team: "Inter Milan" },
   { name: "Cole Palmer", team: "Chelsea" },
   { name: "Phil Foden", team: "Manchester City" },

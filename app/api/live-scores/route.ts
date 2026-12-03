@@ -1,4 +1,5 @@
 import { after, NextResponse } from "next/server";
+import { ingestLiveCorners, resolveDueArenas } from "@/lib/arena/engine";
 import { syncUclGoalEvents } from "@/lib/fantasy/sync-goals";
 import { refreshLiveScores } from "@/lib/football-api/live-scores";
 import { runSyncJob } from "@/lib/jobs/sync-matches";
@@ -35,6 +36,15 @@ export async function POST() {
   if (result.updatedIds.some((id) => id.startsWith("ucl-"))) {
     after(() => syncUclGoalEvents(supabase).catch(() => 0));
   }
+
+  after(async () => {
+    try {
+      await resolveDueArenas(supabase);
+      await ingestLiveCorners(supabase);
+    } catch (err) {
+      console.error("Dead Ball Arena sync skipped:", err);
+    }
+  });
 
   // No cron (local dev / Vercel Hobby)? Pull the full fixture list when it's stale.
   if (!fullSyncRunning) {

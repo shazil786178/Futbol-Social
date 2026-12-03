@@ -55,6 +55,7 @@ export const MORE_NAV = [
   { href: "/pro", label: "Go Pro" },
   { href: "/chat", label: "Chat" },
   { href: "/shots", label: "Shots" },
+  { href: "/skits", label: "Skits" },
   { href: "/feed", label: "Today's missions" },
   { href: "/predictor", label: "Predictor" },
   { href: "/rival", label: "Rival Mode" },
