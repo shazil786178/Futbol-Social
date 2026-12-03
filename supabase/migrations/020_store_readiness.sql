@@ -1,5 +1,6 @@
 -- Store readiness: push tokens, content reports, and user blocks.
 -- Run in the Supabase SQL editor after 018_the_pitch.sql.
+-- If 019_dead_ball_arena.sql is already applied, run this file after that one.
 
 create table if not exists public.push_tokens (
   user_id uuid not null references auth.users (id) on delete cascade,

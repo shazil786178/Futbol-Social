@@ -32,7 +32,7 @@ export async function reportContent(formData: FormData): Promise<{ error?: strin
   if (error) {
     return {
       error: /content_reports|schema cache/i.test(error.message)
-        ? "Run supabase/migrations/019_store_readiness.sql, then try again."
+        ? "Run supabase/migrations/020_store_readiness.sql, then try again."
         : error.message,
     };
   }
@@ -54,7 +54,7 @@ export async function blockUser(blockedId: string): Promise<{ error?: string; ok
   if (error && error.code !== "23505") {
     return {
       error: /user_blocks|schema cache/i.test(error.message)
-        ? "Run supabase/migrations/019_store_readiness.sql, then try again."
+        ? "Run supabase/migrations/020_store_readiness.sql, then try again."
         : error.message,
     };
   }

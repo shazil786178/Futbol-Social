@@ -10,7 +10,7 @@ The native app is a Capacitor shell. It opens `https://futbol-social.vercel.app`
 - Create a Google Play Console account (one-time fee).
 - Decide the final application id and set it in `capacitor.config.ts`, then run `npm run native:add` if you have not already.
 - Create signing keys and never commit them. `.env*` and `*.pem` are gitignored. Keep the Android upload keystore in a password manager.
-- Run the Supabase migration `supabase/migrations/019_store_readiness.sql` so account-adjacent push tokens, reports, and blocks have tables.
+- Run the Supabase migration `supabase/migrations/020_store_readiness.sql` so account-adjacent push tokens, reports, and blocks have tables.
 - Fill `NEXT_PUBLIC_APP_STORE_URL` and `NEXT_PUBLIC_PLAY_STORE_URL` after the listings exist so the site schema can point at them.
 - Capture the screenshots in `APP_STORE.md` and `PLAY_STORE.md`.
 - Host the privacy policy at the public URL already in the app: `https://futbol-social.vercel.app/privacy`.
@@ -65,7 +65,7 @@ In Xcode, set the signing team, set the target device family to iPhone if you ar
 
 1. Xcode → Settings → Accounts → add the Apple ID on the developer team.
 2. On the app target, enable Automatically manage signing, or create a distribution certificate and a provisioning profile in the developer portal.
-3. For push: Certificates, Identifiers & Profiles → Keys → Apple Push Notifications service (APNs). Store the `.p8` somewhere private. The app registers a token only after the user allows notifications. Sending those pushes still needs a server job you have not written yet. Registration is in place so the token can be saved once migration 019 is applied.
+3. For push: Certificates, Identifiers & Profiles → Keys → Apple Push Notifications service (APNs). Store the `.p8` somewhere private. The app registers a token only after the user allows notifications. Sending those pushes still needs a server job you have not written yet. Registration is in place so the token can be saved once migration 020 is applied.
 
 ### Google
 
@@ -121,7 +121,7 @@ Futbol Social is a football fan app. The iOS and Android builds are a native she
 1. **Apple guideline 4.2, minimum functionality.** A shell that only loads a website is a common rejection. This project adds share, haptics, push registration, an offline page, account deletion, and report/block. That may still be too thin if the reviewer decides the app is just Safari. If they reject it, the honest fixes are native features that do not exist as web pages: a home-screen widget, a live activity for a match, or offline reading of saved fixtures. Do not pretend those exist today.
 2. **Guideline 3.1.1, in-app purchase.** Digital subscriptions sold inside the app must use Apple's billing. Pro uses Stripe and is hidden when the webview user agent contains `FutbolSocialApp`. Do not add a button that opens Stripe Checkout inside the app. You can test the hidden state in a desktop browser with `https://futbol-social.vercel.app/pro?shell=native`.
 3. **Guideline 1.2, user-generated content.** Chat, clips, and photos are public. The app has a report form (`/report`) and block on public profiles, and match chat hides people you have blocked. There is still no automated profanity filter and no human moderation queue in the product UI. Say that in the review notes and actually read reports.
-4. **Guideline 5.1.1, privacy and account deletion.** Privacy and terms are in the app. Deletion is on Profile and requires the Supabase service role key on the server. If that key is missing, deletion fails and Apple will notice. Run migration 019 first.
+4. **Guideline 5.1.1, privacy and account deletion.** Privacy and terms are in the app. Deletion is on Profile and requires the Supabase service role key on the server. If that key is missing, deletion fails and Apple will notice. Run migration 020 first.
 5. **Unlicensed branding.** Do not put Premier League or club logos in screenshots or the icon. The generated icon is a generic ball.
 6. **Play photo and video permissions.** If a later build adds a native file picker, declare it. The current shell uses the website's upload forms.
 7. **Ads.** If AdSense shows inside the shell, the Play "contains ads" answer must be Yes, and Apple's privacy label must mention advertising data.
@@ -130,4 +130,4 @@ Futbol Social is a football fan app. The iOS and Android builds are a native she
 
 - Ship web fixes by deploying the Vercel site. The shell loads that URL, so most product changes do not need a new store binary.
 - Ship a new binary when you change the Capacitor plugins, the app id, icons, or the user-agent token the Pro paywall depends on.
-- Push notifications will not arrive until you add an APNs key and an FCM project and a sender. Tokens can be stored after migration 019. Nothing sends them yet.
+- Push notifications will not arrive until you add an APNs key and an FCM project and a sender. Tokens can be stored after migration 020. Nothing sends them yet.

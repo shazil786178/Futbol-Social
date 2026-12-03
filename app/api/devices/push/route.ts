@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error: /push_tokens|schema cache/i.test(error.message)
-          ? "Run supabase/migrations/019_store_readiness.sql first."
+          ? "Run supabase/migrations/020_store_readiness.sql first."
           : error.message,
       },
       { status: 500 },
